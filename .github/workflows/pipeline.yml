@@ -1,0 +1,21 @@
+name: pipeline
+
+# pre-commit, then build of the samples with Twister.
+# See https://github.com/catie-aq/workflows (pipeline-zephyr-ci).
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    uses: catie-aq/workflows/.github/workflows/pipeline-zephyr-ci.yml@v1
+    with:
+      kind: driver
+    secrets: inherit
